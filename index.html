@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Base */
+        --bg: #dcd4c4;
+        --card: rgba(243, 239, 230, 0.88);
+        --border: #c5b89e;
+      
+        /* Text */
+        --text-main: #2f2a24;
+        --text-muted: #7a7468;
+      
+        /* Accent system */
+        --accent: #9aa287;         /* olive */
+        --accent-soft: #e6e2d6;    /* soft background tint */
+        --accent-strong: #6f4b35;  /* brown */
+        --accent-pop: #c06b3e;     /* terracotta */
+      
+        /* States */
+        --warn-bg: #d4c8a8;
+        --warn-text: #6f4b35;
+        --good-bg: #9aa287;
+        --good-text: #f3efe6;
+      
+        /* Shadow */
+        --shadow: 0 10px 30px rgba(111, 75, 53, 0.15);
+      }
+      
+      * {
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        height: 100%;
+      }
+      
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background:
+          linear-gradient(rgba(220, 212, 196, 0.65), rgba(220, 212, 196, 0.75)),
+          url("./background.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: var(--text-main);
+        position: relative;
+      }
+      
+      /* Ambient glow */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(300px 200px at 20% 30%, rgba(138,151,143,0.15), transparent 70%),
+          radial-gradient(400px 250px at 70% 60%, rgba(188,174,149,0.12), transparent 70%);
+        animation: ambientDrift 18s ease-in-out infinite alternate;
+      }
+      
+      /* Keep content above glow */
+      header, .tabs, main, footer {
+        position: relative;
+        z-index: 1;
+      }
+      
+      @keyframes ambientDrift {
+        0% { transform: translateY(-15px) translateX(-10px); }
+        100% { transform: translateY(20px) translateX(15px); }
+      }
+      
+      /* Header */
+      header {
+        max-width: 1100px;
+        margin: auto;
+        padding: 28px 20px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #9aa287, #6f4b35);
+        box-shadow: 0 10px 25px rgba(111, 75, 53, 0.25);
+      }
+      
+      .pill {
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(243, 239, 230, 0.92);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+      }
+      
+      /* Layout */
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 10px 20px 60px;
+      }
+      
+      .tabs {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      
+      .page {
+        display: none;
+      }
+      
+      .page.active {
+        display: block;
+      }
+      
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 22px;
+        margin-top: 10px;
+      }
+      
+      .grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      
+      .split {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+      }
+      
+      .actions {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      
+      .section-title h2 {
+        margin: 0;
+        font-size: 16px;
+        color: var(--accent-pop);
+      }
+      
+      .small {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      
+      /* Typography */
+      h1, h2 {
+        font-family: "Cormorant Garamond", serif;
+      }
+      
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        color: var(--accent-strong);
+        font-size: 36px;
+        line-height: 1.1;
+        margin: 0 0 12px;
+        letter-spacing: 0.5px;
+      }
+
+      h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      
+      .subtitle {
+        color: var(--text-muted);
+        line-height: 1.7;
+        font-size: 15px;
+      }
+      
+      /* Cards */
+      .card {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      
+      /* Tabs */
+      .tab {
+        border-radius: 999px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        background: rgba(243, 239, 230, 0.92);
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 13px;
+        transition: all 0.18s ease;
+      }
+      
+      .tab.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(154, 162, 135, 0.18);
+      }
+    
+    /* Buttons */
+    button {
+      border-radius: 14px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+
+    #logoutBtn {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#logoutBtn:hover {
+  background: rgba(192, 107, 62, 0.12);
+  border-color: var(--accent-pop);
+  color: var(--accent-pop);
+}
+    
+    button.primary {
+  background: var(--accent-pop); /* brown */
+  color: #fff;
+}
+    button.primary:hover {
+      filter: brightness(1.08)
+    }
+    
+    button:hover {
+      opacity: 0.9;
+    }
+    
+    /* Chat bubbles */
+    .msg {
+  padding: 12px 14px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  max-width: 90%;
+  background: #ece6da;
+  line-height: 1.4;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+}
+
+.msg.user {
+  margin-left: auto;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+    
+    /* Inputs */
+    input, select, textarea {
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-main);
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(138,151,143,0.25);
+    }
+    
+    .progress {
+  height: 8px;
+  background: #e6e2da;
+  border-radius: 999px;
+  overflow: hidden;
+}
+    
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #9aa287, #6f4b35);
+}
+    /* Tags */
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    
+    .tag.good {
+      background: var(--good-bg);
+      color: var(--good-text);
+    }
+    
+    .tag.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 20px 60px;
+}
+
+.tabs {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+h1 {
+  color: var(--accent-strong);
+  font-size: 36px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  letter-spacing: -0.2px;
+}
+
+.brand-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--text-main);
+  position: relative;
+}
+
+.brand-name::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -4px;
+  width: 80%;
+  height: 2px;
+  background: var(--accent-pop);
+  opacity: 0.6;
+  border-radius: 2px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(192, 107, 62, 0.2);
+  padding-bottom: 6px;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: var(--accent-pop);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chat {
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+
+.composer {
+  display: flex;
+  gap: 10px;
+}
+
+input, select, textarea {
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.item {
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.cat {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: #ebe7dc;
+}
+
+.cat b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.progress {
+  overflow: hidden;
+}
+
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px 22px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.login-wrap {
+  max-width: 520px;
+  margin: 10px auto 0;
+}
+
+.field-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-small {
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+.muted-box {
+  border: 1px solid var(--border);
+  background: #ece8de;
+  border-radius: 16px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+   
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-name">Cura</div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="pill" id="statusPill">Offline AI · Interface only</div>
+        <button id="loginBtn" class="primary" style="padding:10px 14px;">Log in</button>
+        <button id="logoutBtn" class = "pill"style="display:none;">Log out</button>
+      </div>
+    </header>
+
+    <!-- Tabs shown only when logged in -->
+    <div class="tabs" id="tabsBar" style="display:none;">
+      <button class="tab active" data-page="dashboard">Dashboard</button>
+      <button class="tab" data-page="funeral">Funeral</button>
+      <button class="tab" data-page="medical">Medical</button>
+      <button class="tab" data-page="documents">Documents & Access</button>
+      <button class="tab" data-page="people">People</button>
+    </div>
+
+    <main>
+      <!-- LOGIN SCREEN -->
+      <section id="loginScreen" class="login-wrap" style="display:none;">
+        <div class="card">
+          <div class="section-title">
+            <h2>Welcome back</h2>
+            <span class="small">Demo login</span>
+          </div>
+
+          <div class="subtitle" style="margin-top:0;">
+            This is a prototype login. It stores your name locally so we can personalize your dashboard.
+          </div>
+
+          <div style="display:grid; gap:12px; margin-top:14px;">
+            <div>
+              <div class="field-label">Name</div>
+              <input id="loginName" type="text" placeholder="Grace" />
+            </div>
+
+            <div>
+              <div class="field-label">Email</div>
+              <input id="loginEmail" type="email" placeholder="grace@email.com" />
+            </div>
+
+            <div>
+              <div class="field-label">Password</div>
+              <input id="loginPassword" type="password" placeholder="••••••••" />
+              <div class="hint">(Demo only — no real authentication yet.)</div>
+            </div>
+
+            <button class="primary" id="loginSubmit">Log in</button>
+            <button id="loginCancel">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- APP SCREEN -->
+      <section id="appScreen">
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="page-dashboard">
+          <section class="hero">
+            <div class="card">
+              <h1>Plan ahead, so your loved ones don’t have to guess.</h1>
+              <div class="subtitle">
+                A calm, secure space to record preferences, store key details, and gently work through what matters —
+                with an AI-guided conversation.
+              </div>
+              <div class="actions">
+                <button class="primary" id="startBtn">Take the first step</button>
+                <button id="resetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <h2>Completion</h2>
+                <span class="small" id="updatedAt">Updated just now</span>
+              </div>
+              <div class="cards" id="categoryCards"></div>
+            </div>
+          </section>
+
+          <section class="grid">
+            <div class="card split">
+              <div class="chat">
+                <div class="section-title">
+                  <h2>Conversation</h2>
+                </div>
+
+                <div class="messages" id="messages"></div>
+
+                <div class="composer">
+                  <input
+                    id="input"
+                    type="text"
+                    placeholder="Type something like: I prefer cremation and a private service."
+                  />
+                  <button id="sendBtn">Send</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-title">
+                  <h2>Live Summary</h2>
+                </div>
+                <div class="list" id="summaryList"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <h2>What’s Missing?</h2>
+              </div>
+              <div class="list" id="missingList"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- FUNERAL PAGE -->
+        <section class="page" id="page-funeral">
+          <div class="card">
+            <div class="section-title">
+              <h2>Funeral Preferences</h2>
+              <span class="small">Edit directly</span>
+            </div>
+
+            <div class="grid" style="margin-top:0;">
+              <div class="card" style="box-shadow:none;">
+                <div class="field-label">Disposition</div>
+                <select id="funeralDisposition">
+                  <option value="">— Select —</option>
+                  <option value="cremation">Cremation</option>
+                  <option value="burial">Burial</option>
+                  <option value="undecided">Undecided</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <div class="field-label" style="margin-top:12px;">Ceremony</div>
+                <select id="funeralCeremony">
+                  <option value="">— Select —</option>
+                  <option value="none">No ceremony</option>
+                  <option value="private">Private</option>
+                  <option value="public">Public</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <div class="field-label" style="margin-top:12px;">Service Location</div>
+                <textarea id="serviceLocation" placeholder="Church, Private Home, Park, etc."></textarea>
+
+                <div class="field-label" style="margin-top:12px;">Notes</div>
+                <textarea id="funeralNotes" placeholder="Music, readings, location, donations, etc."></textarea>
+
+                <div class="actions" style="margin-top:12px;">
+                  <button class="primary" id="saveFuneralBtn">Save</button>
+                  <button id="clearFuneralBtn">Clear</button>
+                </div>
+              </div>
+
+              <div class="card" style="box-shadow:none;">
+                <div class="section-title">
+                  <h2>Preview</h2>
+                  <span class="small">What your trusted person(s) sees</span>
+                </div>
+                <div class="list" id="funeralPreview"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEDICAL PAGE -->
+        <section class="page" id="page-medical">
+          <div class="card">
+            <div class="section-title">
+              <h2>Medical</h2>
+            </div>
+
+            <div class="grid" style="margin-top:18px;">
+              <div class="card" style="box-shadow:none;">
+                <div class="field-label">Primary Physician</div>
+                <input id="medPhysician" placeholder="Dr. Name" />
+
+                <div class="field-label" style="margin-top:12px;">Allergies</div>
+                <input id="medAllergies" placeholder="e.g., Penicillin" />
+
+                <div class="field-label" style="margin-top:12px;">Preferred Hospital</div>
+                <input id="prefHospital" placeholder="Hospital or Medical Center" />
+
+                <div class="field-label" style="margin-top:12px;">Current Medications</div>
+                <input id="medications" placeholder="Name, dose, frequency" />
+
+                <div class="field-label" style="margin-top:12px;">DNR/DNI</div>
+                <select id="dnr">
+                  <option value="">— Select —</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                  <option value="otherMedical">Other</option>
+                </select>
+
+                <div class="field-label" style="margin-top:12px;">Notes</div>
+                <textarea id="medNotes" placeholder="Anything important (optional)."></textarea>
+
+                <div class="actions" style="margin-top:12px;">
+                  <button class="primary" id="saveMedicalBtn">Save</button>
+                </div>
+              </div>
+
+              <div class="card" style="box-shadow:none;">
+                <div class="section-title">
+                  <h2>Preview</h2>
+                  <span class="small">What your trusted person(s) sees</span>
+                </div>
+                <div class="list" id="medicalPreview"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCUMENTS PAGE -->
+        <section class="page" id="page-documents">
+          <div class="grid" style="margin-top:18px;">
+            <div class="card" style="box-shadow:none;">
+              <div class="section-title">
+                <h2>Important Documents</h2>
+                <span class="small">Physical and legal records</span>
+              </div>
+          
+              <div class="field-label">Document name</div>
+              <input id="docName" placeholder="e.g., Will, Insurance policy" />
+          
+              <div class="field-label" style="margin-top:12px;">Where it is stored</div>
+              <input id="docLocation" placeholder="e.g., Safe deposit box, filing cabinet, Google Drive" />
+          
+              <div class="actions" style="margin-top:12px;">
+                <button class="primary" id="addDocBtn">Add document</button>
+              </div>
+          
+              <div class="divider"></div>
+          
+              <div class="section-title">
+                <h2>Digital Access</h2>
+                <span class="small">Accounts and login notes</span>
+              </div>
+          
+              <div class="field-label">Account / service</div>
+              <input id="accountName" placeholder="e.g., Gmail, Chase, Blue Cross portal" />
+          
+              <div class="field-label" style="margin-top:12px;">Username / email</div>
+              <input id="accountUsername" placeholder="e.g., grace@email.com" />
+          
+              <div class="field-label" style="margin-top:12px;">Password / access note</div>
+              <input id="accountPassword" type="password" placeholder="Password or note like: stored in password manager" />
+          
+              <div class="actions" style="margin-top:12px;">
+                <button class="primary" id="addAccessBtn">Add access item</button>
+              </div>
+            </div>
+          
+            <div class="card" style="box-shadow:none;">
+              <div class="section-title">
+                <h2>Saved items</h2>
+                <span class="small">Local list</span>
+              </div>
+          
+              <div class="field-label">Documents</div>
+              <div class="list" id="docsList"></div>
+          
+              <div class="divider"></div>
+          
+              <div class="field-label">Digital access</div>
+              <div class="list" id="accessList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PEOPLE PAGE -->
+        <section class="page" id="page-people">
+          <div class="card">
+            <div class="section-title">
+              <h2>People</h2>
+              <span class="small">Trusted contacts</span>
+            </div>
+
+            <div class="list" id="contactsList"></div>
+
+            <div class="btn-row" style="margin-top:12px;">
+              <button class="primary btn-small" id="openInviteBtn">Invite family member</button>
+              <button class="btn-small" id="clearInvitesBtn" title="Clears contacts from this demo">Clear list</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- INVITE MODAL -->
+    <div class="modal-backdrop" id="inviteBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+        <div class="section-title">
+          <h2 id="inviteTitle">Invite a family member</h2>
+          <button id="closeInviteBtn" class="btn-small" style="padding:8px 12px;">Close</button>
+        </div>
+
+        <div class="subtitle" style="margin-top:0;">
+          Add someone you trust. Choose a role — this determines what they can do (in the real version).
+        </div>
+
+        <div style="display:grid; gap:12px; margin-top:14px;">
+          <div>
+            <div class="field-label">Name</div>
+            <input id="inviteName" type="text" placeholder="Jamie Smith" />
+          </div>
+
+          <div>
+            <div class="field-label">Email</div>
+            <input id="inviteEmail" type="email" placeholder="jamie@email.com" />
+          </div>
+
+          <div>
+            <div class="field-label">Role</div>
+            <select id="inviteRole">
+              <option value="viewer">Viewer (read only)</option>
+              <option value="editor">Editor (can add details)</option>
+              <option value="emergency">Emergency access (time-locked)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="field-label">Message (optional)</div>
+            <textarea id="inviteMsg" placeholder="Hey — I’m organizing some important information. If anything happens, this will help."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary btn-small" id="createInviteBtn">Create invite</button>
+            <button class="btn-small" id="copyInviteBtn" style="display:none;">Copy link</button>
+          </div>
+
+          <div id="inviteResult" style="display:none;">
+            <div class="field-label">Invite link</div>
+            <div class="muted-box" id="inviteLinkBox"></div>
+            <div class="hint">In the real app, this would email the link and enforce permissions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------------------------
+      // Keys (localStorage)
+      // ---------------------------
+      const AUTH_KEY = "legacyai_user";
+      const ACTIVE_PAGE_KEY = "cc_active_page";
+      const APP_KEY = "cc_state_v1";
+
+      // ---------------------------
+      // Minimal “app state” (defaults)
+      // ---------------------------
+      function defaultState() {
+        return {
+          profile: {
+            name: null,
+            funeral: {
+            disposition: null,
+            ceremony: null,
+            serviceLocation: "",
+            notes: "",
+            },
+            medical: {
+              physician: "",
+              allergies: "",
+              preferredHospital: "",
+              medications: "",
+              dnr: "",
+              notes: "",
+            },
+            documents: [],
+            digitalAccess: [],
+            trustedContacts: [], // {id, name, email, role, token, link, createdAt}
+            updatedAt: new Date().toISOString(),
+          },
+          messages: [
+            {
+              role: "assistant",
+              content:
+                "Hi — we can do this at your pace. Would you like to start with funeral preferences, medical wishes, or documents?",
+            },
+          ],
+        };
+      }
+
+      let state = defaultState();
+
+      // ---------------------------
+      // Persistence
+      // ---------------------------
+      function loadAppState() {
+        try {
+          const raw = localStorage.getItem(APP_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+
+          const base = defaultState();
+          state = {
+            ...base,
+            ...parsed,
+            profile: {
+              ...base.profile,
+              ...(parsed.profile || {}),
+              funeral: { ...base.profile.funeral, ...((parsed.profile && parsed.profile.funeral) || {}) },
+              medical: { ...base.profile.medical, ...((parsed.profile && parsed.profile.medical) || {}) },
+              documents: Array.isArray(parsed?.profile?.documents) ? parsed.profile.documents : [],
+              digitalAccess: Array.isArray(parsed?.profile?.digitalAccess) ? parsed.profile.digitalAccess : [],
+              trustedContacts: Array.isArray(parsed?.profile?.trustedContacts) ? parsed.profile.trustedContacts : [],
+            },
+            messages: Array.isArray(parsed.messages) ? parsed.messages : base.messages,
+          };
+        } catch {}
+      }
+
+      function saveAppState() {
+        try { localStorage.setItem(APP_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      // ---------------------------
+      // Navigation (pages)
+      // ---------------------------
+      function setActivePage(pageKey) {
+        // tabs
+        document.querySelectorAll(".tab").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
+        });
+
+        // pages
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        const el = document.getElementById("page-" + pageKey);
+        if (el) el.classList.add("active");
+
+        try { localStorage.setItem(ACTIVE_PAGE_KEY, pageKey); } catch {}
+      }
+
+      function bootPages() {
+        document.querySelectorAll(".tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pageKey = btn.getAttribute("data-page");
+            setActivePage(pageKey);
+          });
+        });
+
+        const saved = localStorage.getItem(ACTIVE_PAGE_KEY) || "dashboard";
+        setActivePage(saved);
+      }
+
+      // ---------------------------
+      // Tiny NLP-ish extraction (placeholder)
+      // ---------------------------
+      function extractFromText(text) {
+        const t = text.toLowerCase();
+
+        if (t.includes("cremat")) state.profile.funeral.disposition = "cremation";
+        if (t.includes("burial") || t.includes("bury")) state.profile.funeral.disposition = "burial";
+
+        if (t.includes("no service") || t.includes("no ceremony")) state.profile.funeral.ceremony = "none";
+        if (t.includes("private")) state.profile.funeral.ceremony = "private";
+        if (t.includes("public")) state.profile.funeral.ceremony = "public";
+
+        const noteTriggers = ["music", "songs", "hymn", "reading", "flowers", "donation", "location"];
+        if (noteTriggers.some(k => t.includes(k))) {
+          state.profile.funeral.notes =
+            (state.profile.funeral.notes ? state.profile.funeral.notes + " " : "") + text.trim();
+        }
+
+        state.profile.updatedAt = new Date().toISOString();
+      }
+
+      function assistantRespond() {
+        const f = state.profile.funeral;
+        if (!f.disposition) return "Thanks — do you prefer burial or cremation (or are you undecided)?";
+        if (!f.ceremony) return "Got it. Would you want a service (private/public) or no ceremony?";
+        return "Thank you. If you’d like, tell me any notes (music, readings, location, or anything that matters).";
+      }
+
+      // ---------------------------
+      // Derived UI data
+      // ---------------------------
+        function computeCompletion() {
+  const f = state.profile.funeral;
+  const funeralDone = [f.disposition, f.ceremony].filter(Boolean).length / 2;
+
+  const m = state.profile.medical || {};
+  const medicalFields = [
+    m.physician,
+    m.allergies,
+    m.preferredHospital,
+    m.medications,
+    m.dnr,
+  ];
+
+  const medicalDone =
+    medicalFields.filter(v => String(v || "").trim().length > 0).length / medicalFields.length;
+
+  const legalDone = (state.profile.documents.length > 0) ? 0.5 : 0;
+  const digitalDone = 0;
+
+  return { funeralDone, medicalDone, legalDone, digitalDone };
+}
+
+      function buildMissingItems() {
+        const f = state.profile.funeral;
+        const items = [];
+
+        if (!f.disposition)
+          items.push({ title: "Disposition not set", detail: "Burial vs cremation helps your family make clear arrangements.", level: "warn" });
+        if (!f.ceremony)
+          items.push({ title: "Ceremony preference missing", detail: "Private, public, or no ceremony.", level: "warn" });
+        if (!f.notes)
+          items.push({ title: "No personal notes", detail: "Optional: music, readings, donations, location, etc.", level: "muted" });
+
+        if (items.length === 0)
+          items.push({ title: "Great start", detail: "Funeral preferences look complete. Next: medical or documents.", level: "good" });
+
+        return items;
+      }
+
+      // ---------------------------
+      // Render helpers
+      // ---------------------------
+      const $ = (id) => document.getElementById(id);
+
+      
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;",
+        })[m]);
+      }
+
+      function safeId() {
+        if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+        return "id_" + Math.random().toString(16).slice(2) + "_" + Date.now().toString(16);
+      }
+
+      function buildInviteLink(token) {
+        const base = location.origin + location.pathname;
+        return base + "?invite=" + encodeURIComponent(token);
+      }
+
+      async function copyToClipboard(text) {
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+      }
+
+      function validEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // ---------------------------
+      // Render functions
+      // ---------------------------
+      function renderMessages() {
+        const root = $("messages");
+        root.innerHTML = "";
+        state.messages.forEach(m => {
+          const div = document.createElement("div");
+          div.className = "msg " + (m.role === "user" ? "user" : "assistant");
+          div.textContent = m.content;
+          root.appendChild(div);
+        });
+        root.scrollTop = root.scrollHeight;
+      }
+
+      function renderSummary() {
+  const list = $("summaryList");
+  const f = state.profile.funeral;
+
+  list.innerHTML = "";
+
+  const rows = [
+    { label: "Disposition", value: f.disposition ?? "—", level: f.disposition ? "good" : "" },
+    { label: "Ceremony", value: f.ceremony ?? "—", level: f.ceremony ? "good" : "" },
+    { label: "Notes", value: f.notes ? "Added" : "—", level: f.notes ? "good" : "" },
+  ];
+
+  rows.forEach(r => {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <div class="row">
+        <div>
+          <b>${escapeHtml(r.label)}</b>
+          <div class="small">${escapeHtml(r.value)}</div>
+        </div>
+        <span class="tag ${r.level}">${r.level ? r.level.toUpperCase() : ""}</span>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function renderMedicalPreview() {
+  const root = $("medicalPreview");
+  if (!root) return;
+
+  const m = state.profile.medical;
+  root.innerHTML = "";
+
+  const rows = [
+    { label: "Primary Physician", value: m.physician || "—" },
+    { label: "Allergies", value: m.allergies || "—" },
+    { label: "Preferred Hospital", value: m.preferredHospital || "—" },
+    { label: "Current Medications", value: m.medications || "—" },
+    { label: "DNR/DNI", value: m.dnr || "—" },
+    { label: "Notes", value: m.notes || "—" },
+  ];
+
+  rows.forEach(r => {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <div class="row">
+        <div>
+          <b>${escapeHtml(r.label)}</b>
+          <div class="small">${escapeHtml(r.value)}</div>
+        </div>
+        <span class="tag">${r.value === "—" ? "" : "SAVED"}</span>
+      </div>
+    `;
+    root.appendChild(item);
+  });
+}
+
+      function renderCategories() {
+        const cards = $("categoryCards");
+        const { funeralDone, medicalDone, legalDone, digitalDone } = computeCompletion();
+
+        const data = [
+          { title: "Funeral", pct: Math.round(funeralDone * 100) },
+          { title: "Medical", pct: Math.round(medicalDone * 100) },
+          { title: "Legal", pct: Math.round(legalDone * 100) },
+          { title: "Digital", pct: Math.round(digitalDone * 100) },
+        ];
+
+        cards.innerHTML = "";
+        data.forEach(d => {
+          const el = document.createElement("div");
+          el.className = "cat";
+          el.innerHTML = `
+            <b>${escapeHtml(d.title)}</b>
+            <div class="small" style="margin-bottom:8px;">${d.pct}% complete</div>
+            <div class="progress"><div class="bar" style="width:${d.pct}%"></div></div>
+          `;
+          cards.appendChild(el);
+        });
+
+        $("updatedAt").textContent = "Updated " + new Date(state.profile.updatedAt).toLocaleTimeString();
+      }
+
+      function renderMissing() {
+        const list = $("missingList");
+        const items = buildMissingItems();
+        list.innerHTML = "";
+
+        items.forEach(i => {
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const tagClass = i.level === "good" ? "good" : i.level === "" ? "" : "";
+          const tagText = i.level === "good" ? "OK" : i.level === "" ? "" : "";
+
+          item.innerHTML = `
+            <div class="row">
+              <div>
+                <b>${escapeHtml(i.title)}</b>
+                <div class="small">${escapeHtml(i.detail)}</div>
+              </div>
+              <span class="tag ${tagClass}">${tagText}</span>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      function renderFuneralForm() {
+        if (!$("funeralDisposition")) return; // page not loaded yet
+        $("funeralDisposition").value = state.profile.funeral.disposition || "";
+        $("funeralCeremony").value = state.profile.funeral.ceremony || "";
+        $("funeralNotes").value = state.profile.funeral.notes || "";
+        $("serviceLocation").value = state.profile.funeral.serviceLocation || "";
+      }
+
+      function renderFuneralPreview() {
+        const root = $("funeralPreview");
+        if (!root) return;
+
+        const f = state.profile.funeral;
+        root.innerHTML = "";
+
+        const rows = [
+  { label: "Disposition", value: f.disposition || "—" },
+  { label: "Ceremony", value: f.ceremony || "—" },
+  { label: "Service Location", value: f.serviceLocation || "—" },
+  { label: "Notes", value: f.notes ? f.notes : "—" },
+];
+
+        rows.forEach(r => {
+          const item = document.createElement("div");
+          item.className = "item";
+          item.innerHTML = `
+            <div class="row">
+              <div>
+                <b>${escapeHtml(r.label)}</b>
+                <div class="small">${escapeHtml(r.value)}</div>
+              </div>
+              <span class="tag">${r.value === "—" ? "" : "SAVED"}</span>
+            </div>
+          `;
+          root.appendChild(item);
+        });
+      }
+
+      function renderMedicalForm() {
+        if (!$("medPhysician")) return;
+        $("medPhysician").value = state.profile.medical.physician || "";
+        $("medAllergies").value = state.profile.medical.allergies || "";
+        $("medNotes").value = state.profile.medical.notes || "";
+        $("prefHospital").value = state.profile.medical.preferredHospital || "";
+        $("medications").value = state.profile.medical.medications || "";
+        $("dnr").value = state.profile.medical.dnr || "";
+      }
+
+      function renderAccess() {
+  const root = $("accessList");
+  if (!root) return;
+  root.innerHTML = "";
+
+  const items = state.profile.digitalAccess || [];
+  if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "item";
+    empty.innerHTML = `<b>No digital access items yet</b><div class="small">Add account names, usernames, and access notes.</div>`;
+    root.appendChild(empty);
+    return;
+  }
+
+  items.slice().reverse().forEach((a, idxFromEnd) => {
+    const index = items.length - 1 - idxFromEnd;
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <div class="row">
+        <div>
+          <b>${escapeHtml(a.account || "Untitled account")}</b>
+          ${a.username ? `<div class="small">Username: ${escapeHtml(a.username)}</div>` : ""}
+          ${a.password ? `<div class="small">Password / Note: ${escapeHtml(a.password)}</div>` : ""}
+        </div>
+        <button class="btn-small" style="padding:8px 12px;" data-access-remove="${index}">Remove</button>
+      </div>
+    `;
+    root.appendChild(item);
+  });
+
+  root.querySelectorAll("button[data-access-remove]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-access-remove"));
+      state.profile.digitalAccess.splice(idx, 1);
+      state.profile.updatedAt = new Date().toISOString();
+      saveAppState();
+      renderAccess();
+    });
+  });
+}
+
+      function renderDocs() {
+        const root = $("docsList");
+        if (!root) return;
+        root.innerHTML = "";
+
+        const docs = state.profile.documents || [];
+        if (docs.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "item";
+          empty.innerHTML = `<b>No documents yet</b><div class="small">Add a few key items (will, insurance, ID).</div>`;
+          root.appendChild(empty);
+          return;
+        }
+
+        docs.slice().reverse().forEach((d, idxFromEnd) => {
+          const index = docs.length - 1 - idxFromEnd;
+          const item = document.createElement("div");
+          item.className = "item";
+          item.innerHTML = `
+            <div class="row">
+              <div>
+                <b>${escapeHtml(d.name || "Untitled")}</b>
+                <div class="small">${escapeHtml(d.location || "")}</div>
+              </div>
+              <button class="btn-small" style="padding:8px 12px;" data-doc-remove="${index}">Remove</button>
+            </div>
+          `;
+          root.appendChild(item);
+        });
+
+        root.querySelectorAll("button[data-doc-remove]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-doc-remove"));
+            state.profile.documents.splice(idx, 1);
+            state.profile.updatedAt = new Date().toISOString();
+            saveAppState();
+            renderDocs();
+            renderCategories();
+          });
+        });
+      }
+
+      function roleLabel(role) {
+        if (role === "viewer") return "Viewer";
+        if (role === "editor") return "Editor";
+        if (role === "emergency") return "Emergency";
+        return role;
+      }
+
+      function roleTagClass(role) {
+        if (role === "editor") return "good";
+        if (role === "emergency") return "warn";
+        return "";
+      }
+
+      function renderContacts() {
+        const list = $("contactsList");
+        if (!list) return;
+
+        const contacts = state.profile.trustedContacts || [];
+        list.innerHTML = "";
+
+        if (contacts.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "item";
+          empty.innerHTML = `
+            <div class="row">
+              <div>
+                <b>No invites yet</b>
+                <div class="small">Add a trusted person (viewer/editor/emergency).</div>
+              </div>
+              <span class="tag">DEMO</span>
+            </div>
+          `;
+          list.appendChild(empty);
+          return;
+        }
+
+        contacts
+          .slice()
+          .sort((a,b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
+          .forEach(c => {
+            const item = document.createElement("div");
+            item.className = "item";
+            item.innerHTML = `
+              <div class="row">
+                <div>
+                  <b>${escapeHtml(c.name || "Unnamed contact")}</b>
+                  <div class="small">${escapeHtml(c.email || "")}</div>
+                  <div class="small" style="margin-top:6px;">Created ${new Date(c.createdAt).toLocaleString()}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                  <span class="tag ${roleTagClass(c.role)}">${escapeHtml(roleLabel(c.role))}</span>
+                  <button class="btn-small" style="padding:8px 12px;" data-copy="${escapeHtml(c.id)}">Copy link</button>
+                  <button class="btn-small" style="padding:8px 12px;" data-remove="${escapeHtml(c.id)}">Remove</button>
+                </div>
+              </div>
+            `;
+            list.appendChild(item);
+          });
+
+        list.querySelectorAll("button[data-copy]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-copy");
+            const contact = (state.profile.trustedContacts || []).find(x => x.id === id);
+            if (!contact) return;
+            await copyToClipboard(contact.link);
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = "Copy link"), 900);
+          });
+        });
+
+        list.querySelectorAll("button[data-remove]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-remove");
+            state.profile.trustedContacts = (state.profile.trustedContacts || []).filter(x => x.id !== id);
+            state.profile.updatedAt = new Date().toISOString();
+            saveAppState();
+            renderContacts();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderMessages();
+        renderSummary();
+        renderCategories();
+        renderMissing();
+
+        renderFuneralForm();
+        renderFuneralPreview();
+        renderMedicalForm();
+        renderMedicalPreview();
+        renderDocs();
+        renderAccess();
+        renderContacts();
+
+        saveAppState();
+      }
+
+      // ---------------------------
+      // Chat events
+      // ---------------------------
+      function sendMessage() {
+        const input = $("input");
+        const text = input.value.trim();
+        if (!text) return;
+
+        state.messages.push({ role: "user", content: text });
+        extractFromText(text);
+
+        const reply = assistantRespond(text);
+        state.messages.push({ role: "assistant", content: reply });
+
+        input.value = "";
+        renderAll();
+      }
+
+      $("sendBtn").addEventListener("click", sendMessage);
+      $("input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+
+      $("startBtn").addEventListener("click", () => {
+        state.messages.push({
+          role: "assistant",
+          content: "Let’s start simple: do you have a preference between burial or cremation (or are you undecided)?",
+        });
+        renderAll();
+      });
+
+      $("resetBtn").addEventListener("click", () => {
+        const keepName = state.profile.name;
+        const keepContacts = state.profile.trustedContacts || [];
+        state = defaultState();
+        state.profile.name = keepName;
+        state.profile.trustedContacts = keepContacts;
+        state.profile.updatedAt = new Date().toISOString();
+        renderAll();
+      });
+
+      // ---------------------------
+      // Funeral page events
+      // ---------------------------
+      $("saveFuneralBtn").addEventListener("click", () => {
+        const disp = $("funeralDisposition").value.trim();
+        const cer = $("funeralCeremony").value.trim();
+        const notes = $("funeralNotes").value.trim();
+        const loc = $("serviceLocation").value.trim();
+        
+        state.profile.funeral.disposition = disp || null;
+        state.profile.funeral.ceremony = cer || null;
+        state.profile.funeral.notes = notes || "";
+        state.profile.funeral.serviceLocation = loc || "";
+
+        state.profile.updatedAt = new Date().toISOString();
+        renderAll();
+      });
+
+      $("clearFuneralBtn").addEventListener("click", () => {
+        $("funeralDisposition").value = "";
+        $("funeralCeremony").value = "";
+        $("funeralNotes").value = "";
+        $("serviceLocation").value = "";
+
+        state.profile.funeral = { disposition: null, ceremony: null, serviceLocation: "", notes: "" };
+        state.profile.updatedAt = new Date().toISOString();
+
+        renderAll();
+      });
+
+      // ---------------------------
+      // Medical page events
+      // ---------------------------
+      $("saveMedicalBtn").addEventListener("click", () => {
+        state.profile.medical.physician = $("medPhysician").value.trim();
+        state.profile.medical.allergies = $("medAllergies").value.trim();
+        state.profile.medical.notes = $("medNotes").value.trim();
+        state.profile.updatedAt = new Date().toISOString();
+        state.profile.medical.preferredHospital = $("prefHospital").value.trim();
+        state.profile.medical.medications = $("medications").value.trim();
+        state.profile.medical.dnr = $("dnr").value.trim();
+        renderAll();
+      });
+
+      // ---------------------------
+      // Documents page events
+      // ---------------------------
+      $("addAccessBtn").addEventListener("click", () => {
+  const account = $("accountName").value.trim();
+  const username = $("accountUsername").value.trim();
+  const password = $("accountPassword").value.trim();
+
+  if (!account && !username && !password) return;
+
+  state.profile.digitalAccess.push({
+    id: safeId(),
+    account,
+    username,
+    password,
+    createdAt: new Date().toISOString(),
+  });
+
+  $("accountName").value = "";
+  $("accountUsername").value = "";
+  $("accountPassword").value = "";
+  state.profile.updatedAt = new Date().toISOString();
+  renderAll();
+});
+
+      // ---------------------------
+      // Invite modal logic
+      // ---------------------------
+      function openInviteModal() {
+        $("inviteBackdrop").style.display = "flex";
+        $("inviteBackdrop").setAttribute("aria-hidden", "false");
+
+        $("inviteName").value = "";
+        $("inviteEmail").value = "";
+        $("inviteRole").value = "viewer";
+        $("inviteMsg").value = "";
+
+        $("inviteResult").style.display = "none";
+        $("copyInviteBtn").style.display = "none";
+        $("inviteLinkBox").textContent = "";
+      }
+
+      function closeInviteModal() {
+        $("inviteBackdrop").style.display = "none";
+        $("inviteBackdrop").setAttribute("aria-hidden", "true");
+      }
+
+      $("openInviteBtn").addEventListener("click", openInviteModal);
+      $("closeInviteBtn").addEventListener("click", closeInviteModal);
+
+      $("inviteBackdrop").addEventListener("click", (e) => {
+        if (e.target === $("inviteBackdrop")) closeInviteModal();
+      });
+
+      $("createInviteBtn").addEventListener("click", async () => {
+        const name = $("inviteName").value.trim();
+        const email = $("inviteEmail").value.trim();
+        const role = $("inviteRole").value;
+        const msg = $("inviteMsg").value.trim();
+
+        if (!name || !email) {
+          alert("Please enter a name and email.");
+          return;
+        }
+        if (!validEmail(email)) {
+          alert("Please enter a valid email address.");
+          return;
+        }
+
+        const token = safeId();
+        const link = buildInviteLink(token);
+
+        const contact = {
+          id: safeId(),
+          name,
+          email,
+          role,
+          token,
+          link,
+          message: msg,
+          createdAt: new Date().toISOString(),
+        };
+
+        state.profile.trustedContacts = [contact, ...(state.profile.trustedContacts || [])];
+        state.profile.updatedAt = new Date().toISOString();
+
+        $("inviteLinkBox").textContent = link;
+        $("inviteResult").style.display = "block";
+        $("copyInviteBtn").style.display = "inline-block";
+
+        saveAppState();
+        renderContacts();
+
+        state.messages.push({
+          role: "assistant",
+          content: `${name} has been trusted with care. If the unexpected happens, they will know what you wanted.`,
+        });
+        renderMessages();
+        saveAppState();
+      });
+
+      $("copyInviteBtn").addEventListener("click", async () => {
+        const link = $("inviteLinkBox").textContent.trim();
+        if (!link) return;
+        await copyToClipboard(link);
+        $("copyInviteBtn").textContent = "Copied!";
+        setTimeout(() => ($("copyInviteBtn").textContent = "Copy link"), 900);
+      });
+
+      $("clearInvitesBtn").addEventListener("click", () => {
+        if (!confirm("Clear the trusted contacts list for this demo?")) return;
+        state.profile.trustedContacts = [];
+        state.profile.updatedAt = new Date().toISOString();
+        saveAppState();
+        renderContacts();
+      });
+
+      // ---------------------------
+      // Login gating (localStorage)
+      // ---------------------------
+      function getUser() {
+        try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); }
+        catch { return null; }
+      }
+
+      function setUser(user) {
+        localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+      }
+
+      function clearUser() {
+        localStorage.removeItem(AUTH_KEY);
+      }
+
+      function showLogin() {
+        $("loginScreen").style.display = "block";
+        $("appScreen").style.display = "none";
+        $("tabsBar").style.display = "none";
+      }
+
+      function showApp() {
+        $("loginScreen").style.display = "none";
+        $("appScreen").style.display = "block";
+        $("tabsBar").style.display = "flex";
+      }
+
+      function syncHeaderButtons() {
+        const user = getUser();
+        $("loginBtn").style.display = user ? "none" : "inline-block";
+        $("logoutBtn").style.display = user ? "inline-block" : "none";
+
+        if (user) {
+          state.profile.name = user.name;
+          $("statusPill").textContent = `Signed in as ${user.name}`;
+        } else {
+          $("statusPill").textContent = "Offline AI · Interface only";
+        }
+      }
+
+      function bootAuth() {
+        loadAppState();
+
+        const user = getUser();
+        if (user) showApp();
+        else showLogin();
+
+        syncHeaderButtons();
+        bootPages();
+        renderAll();
+      }
+
+      $("loginBtn").addEventListener("click", () => {
+        $("loginName").value = "";
+        $("loginEmail").value = "";
+        $("loginPassword").value = "";
+        showLogin();
+      });
+
+      $("loginCancel").addEventListener("click", () => {
+        const user = getUser();
+        if (user) showApp();
+        else showLogin();
+      });
+
+      $("loginSubmit").addEventListener("click", () => {
+        const name = $("loginName").value.trim();
+        const email = $("loginEmail").value.trim();
+        const password = $("loginPassword").value.trim();
+
+        if (!name || !email || !password) {
+          alert("Please fill in name, email, and password (demo).");
+          return;
+        }
+
+        setUser({ name, email });
+        state.profile.name = name;
+        showApp();
+        syncHeaderButtons();
+        bootPages();
+        renderAll();
+      });
+
+      $("logoutBtn").addEventListener("click", () => {
+        clearUser();
+        closeInviteModal();
+        $("resetBtn").click();
+        showLogin();
+        syncHeaderButtons();
+      });
+
+      // Boot
+      bootAuth();
+    </script>
+  </body>
+</html>
